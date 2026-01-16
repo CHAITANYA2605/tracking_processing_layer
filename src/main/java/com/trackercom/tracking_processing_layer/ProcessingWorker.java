@@ -24,6 +24,7 @@ public class ProcessingWorker {
     private final ProcessedEventRepository processedRepo;
     private final EventProcessor eventProcessor;
     private final UserProfileService userProfileService;
+    private final KafkaProducerService kafkaProducerService;
 
     @Value("${processing.batch-size:500}")
     private int batchSize;
@@ -47,9 +48,10 @@ public class ProcessingWorker {
 
             log.info("Processing {} raw events", batch.size());
 
-            // 2. Convert raw → processed
+            // 2. Convert raw → processed and send to Kafka item-wise
             List<ProcessedEvent> processed = batch.stream()
                     .map(eventProcessor::enrich)
+                    .peek(kafkaProducerService::sendProcessedEvent) // Send each event to Kafka individually
                     .collect(Collectors.toList());
 
             // 3. Bulk save processed events

@@ -39,10 +39,7 @@ public class EventProcessor {
 
         Map<String, Object> device = new HashMap<>();
         if (raw.getDeviceInfo() != null) {
-            device.put("platform", raw.getDeviceInfo().get("platform"));
-            device.put("os_version", raw.getDeviceInfo().get("os_version"));
-            device.put("model", raw.getDeviceInfo().get("model"));
-            device.put("locale", raw.getDeviceInfo().get("locale"));
+            device.putAll(raw.getDeviceInfo());
         }
         p.setDevice(device);
 
