@@ -19,6 +19,7 @@ public class EventProcessor {
 
         p.setId(UUID.randomUUID().toString());
         p.setAppId(raw.getAppId());
+        p.setAnalyticsDatabase(raw.getAnalyticsDatabase());
         p.setUserId(raw.getUserId());
         p.setDeviceId(raw.getDeviceId());
         p.setEventName(raw.getEventName());

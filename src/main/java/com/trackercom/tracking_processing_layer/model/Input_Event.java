@@ -14,6 +14,7 @@ public class Input_Event {
         @Id
         private String id;            // unique id from ingestion (UUID)
         private String appId;
+        private String analyticsDatabase;
         private String userId;
         private String deviceId;
         private String eventName;

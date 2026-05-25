@@ -14,6 +14,7 @@ public class ProcessedEvent {
         @Id
         private String id; // same as RawEvent.id or new UUID (we'll reuse raw id for idempotency)
         private String appId;
+        private String analyticsDatabase;
         private String userId;
         private String deviceId;
         private String eventName;
