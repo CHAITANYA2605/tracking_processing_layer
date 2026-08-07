@@ -24,6 +24,7 @@ public class ProcessingWorker {
     private final ProcessedEventRepository processedRepo;
     private final EventProcessor eventProcessor;
     private final UserProfileService userProfileService;
+    private final KafkaEventProducer kafkaEventProducer;
 
     @Value("${processing.batch-size:500}")
     private int batchSize;
@@ -51,10 +52,14 @@ public class ProcessingWorker {
             List<ProcessedEvent> processed = batch.stream()
                     .map(eventProcessor::enrich)
                     .collect(Collectors.toList());
-
+//            List<ProcessedEvent> processed = batch.stream()
+//                    .map(eventProcessor::enrich)
+//                    .peek(event -> kafkaEventProducer.sendEvent("processed_events", event))
+//                    .collect(Collectors.toList());
             // 3. Bulk save processed events
             processedRepo.saveAll(processed);
-
+            kafkaEventProducer.sendEvents("processed_events",processed);
+            System.out.println("✅ Event stored + pushed to Kafka");
             // 4. Update user profiles
             batch.forEach(userProfileService::upsertFromRawEvent);
 

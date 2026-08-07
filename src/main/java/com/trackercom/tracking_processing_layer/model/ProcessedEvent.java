@@ -1,5 +1,6 @@
 package com.trackercom.tracking_processing_layer.model;
 import lombok.Data;
+import lombok.*;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
@@ -8,6 +9,8 @@ import java.util.Map;
 
 
 @Data
+@NoArgsConstructor // Required for deserialization
+@AllArgsConstructor
 @Document(collection = "processed_events")
 public class ProcessedEvent {
 
